@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KisanDrishti 2.0 | किसान दृष्टि 2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Header -->
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1 data-i="title">किसान दृष्टि 2.0</h1>
+      <span class="sub" data-i="subtitle">फसल स्वास्थ्य एवं रोग पूर्व-चेतावनी प्रणाली (AIML)</span>
+    </div>
+  </div>
+  <div class="lang" role="group" aria-label="Language Selector">
+    <button id="lang-hi" class="on" onclick="setLang('hi')">हिंदी</button>
+    <button id="lang-en" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<!-- Navigation Tabs -->
+<nav class="tabs" role="tablist">
+  <button role="tab" class="on" data-tab="photo" data-i="tab_photo">📷 पत्ती जांच</button>
+  <button role="tab" data-tab="risk" data-i="tab_risk">🌦️ मौसम खतरा</button>
+  <button role="tab" data-tab="ask" data-i="tab_ask">💬 किसान AI</button>
+  <button role="tab" data-tab="guide" data-i="tab_guide">📚 रोग निर्देशिका</button>
+</nav>
+
+<!-- Main Container -->
+<main>
+  <!-- TAB 1: PHOTO LEAF SCANNER -->
+  <section id="photo" class="panel on">
+    <p class="hint" data-i="photo_tip">एक पत्ती की दिन की रोशनी में, पास से साफ़ फोटो लें।</p>
+
+    <div class="form" style="margin-bottom: 0.9rem;">
+      <label>
+        <span data-i="scan_crop_label">अपनी फसल चुनें (वैकल्पिक / स्वतः पहचान)</span>
+        <select id="scan-crop"></select>
+      </label>
+    </div>
+
+    <label class="bigbtn" for="file">
+      <span class="icon">📷</span>
+      <span data-i="take_photo">फोटो खींचें या चुनें</span>
+    </label>
+    <input id="file" type="file" accept="image/*" capture="environment" hidden>
+
+    <!-- Quick Test Demo Leaves -->
+    <div class="demo-strip">
+      <span data-i="test_samples">तुरंत परीक्षण करें (डेमो पत्तियां):</span>
+      <div class="demo-chips">
+        <button type="button" class="chip" onclick="loadDemoLeaf('healthy')" data-i="sample_healthy">🌱 स्वस्थ पत्ती</button>
+        <button type="button" class="chip" onclick="loadDemoLeaf('rust')" data-i="sample_rust">🌾 पीला रतुआ (गेहूं)</button>
+        <button type="button" class="chip" onclick="loadDemoLeaf('blight')" data-i="sample_blight">🥔 पछेती झुलसा (आलू)</button>
+        <button type="button" class="chip" onclick="loadDemoLeaf('spot')" data-i="sample_spot">🍅 जीवाणु धब्बा (टमाटर)</button>
+      </div>
+    </div>
+
+    <div id="preview-wrap" class="hidden">
+      <img id="preview" alt="Leaf Preview">
+    </div>
+
+    <button id="check" class="go hidden" onclick="checkPhoto()" data-i="check">रोग की जांच करें</button>
+    <div id="photo-out"></div>
+  </section>
+
+  <!-- TAB 2: WEATHER RISK WARNING -->
+  <section id="risk" class="panel">
+    <p class="hint" data-i="risk_hint">ICAR मानकों एवं Open-Meteo मौसम पूर्वानुमान पर आधारित 7-दिवसीय मौसम रिपोर्ट व रोग जोखिम विश्लेषण।</p>
+    <div class="form">
+      <label>
+        <span data-i="crop">फसल चुनें</span>
+        <select id="crop"></select>
+      </label>
+      <label>
+        <span data-i="stage">फसल की विकास अवस्था</span>
+        <select id="stage"></select>
+      </label>
+      <label>
+        <span data-i="loc">राजस्थान का नज़दीकी ज़िला / शहर</span>
+        <select id="loc">
+          {% for l in locations %}
+          <option value="{{ l }}">{{ l }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <button class="go" onclick="checkRisk()" data-i="check_risk">अगले 7 दिन का मौसम रिपोर्ट व रोग खतरा देखें</button>
+    <div id="risk-out"></div>
+  </section>
+
+  <!-- TAB 3: KISAN AI ASSISTANT -->
+  <section id="ask" class="panel">
+    <button id="mic" class="mic" onclick="listen()" aria-label="Tap to Speak">
+      <span style="font-size: 2rem;">🎙️</span>
+      <span data-i="speak">बोलकर पूछें</span>
+    </button>
+
+    <div class="typed">
+      <input id="q" type="text" data-ip="type_q" placeholder="या अपनी समस्या यहां टाइप करें…">
+      <button onclick="sendQ(document.getElementById('q').value)" data-i="send">भेजें</button>
+    </div>
+
+    <!-- Quick Question Chips -->
+    <div class="chat-chips">
+      <button type="button" class="chat-chip" onclick="sendQ(this.textContent)" data-i="q_spray">दवा का छिड़काव कब करें?</button>
+      <button type="button" class="chat-chip" onclick="sendQ(this.textContent)" data-i="q_water">सिंचाई की क्या सलाह है?</button>
+      <button type="button" class="chat-chip" onclick="sendQ(this.textContent)" data-i="q_fert">खाद और यूरिया का प्रबंधन?</button>
+      <button type="button" class="chat-chip" onclick="sendQ(this.textContent)" data-i="q_weather">आज की मौसम रिपोर्ट क्या है?</button>
+      <button type="button" class="chat-chip" onclick="sendQ(this.textContent)" data-i="q_kvk">किसान कॉल सेंटर हेल्पलाइन</button>
+    </div>
+
+    <div id="ask-out"></div>
+  </section>
+
+  <!-- TAB 4: CROP DISEASE GUIDE -->
+  <section id="guide" class="panel">
+    <p class="hint" data-i="guide_hint">प्रमुख फसलों के मुख्य रोग, उनके लक्षण, खाद प्रबंधन एवं ICAR द्वारा अनुमोदित वैज्ञानिक उपचार।</p>
+    <div id="guide-out"></div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <p data-i="footer_text">किसान दृष्टि 2.0 | B.Tech CSE AIML 5th Semester Capstone Project</p>
+  <p style="margin-top: 0.3rem; font-size: 0.78rem;">Verified with ICAR-IIWBR, ICAR-CPRI, ICAR-DRMR & DPPQS Guidelines.</p>
+</footer>
+
+<!-- Pass backend variables to client JS -->
+<script>
+  window.KB = {
+    crops: {{ kb_crops|tojson }},
+    scanCrops: {{ kb_scan_crops|tojson }},
+    stages: {{ kb_stages|tojson }},
+    diseases: {{ kb_diseases|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

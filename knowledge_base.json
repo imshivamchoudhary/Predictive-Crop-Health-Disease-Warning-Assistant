@@ -1,0 +1,763 @@
+{
+  "disclaimer": {
+    "en": "This is general guidance based on ICAR recommendations. Confirm with your local Krishi Vigyan Kendra (KVK) or Agriculture Officer before applying any chemical.",
+    "hi": "यह सामान्य जानकारी भारतीय कृषि अनुसंधान परिषद (ICAR) अनुशंसाओं पर आधारित है। कोई भी दवा डालने से पहले अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) या कृषि अधिकारी से पुष्टि करें।"
+  },
+  "crops": {
+    "wheat":   {"en": "Wheat",   "hi": "गेहूं"},
+    "mustard": {"en": "Mustard", "hi": "सरसों"},
+    "potato":  {"en": "Potato",  "hi": "आलू"},
+    "tomato":  {"en": "Tomato",  "hi": "टमाटर"},
+    "cotton":  {"en": "Cotton",  "hi": "कपास"},
+    "rice":    {"en": "Rice",    "hi": "धान"}
+  },
+  "scan_crops": {
+    "auto":       {"en": "Auto-Detect Crop", "hi": "स्वतः पहचानें (Auto)"},
+    "wheat":      {"en": "Wheat",            "hi": "गेहूं"},
+    "mustard":    {"en": "Mustard",          "hi": "सरसों"},
+    "potato":     {"en": "Potato",           "hi": "आलू"},
+    "tomato":     {"en": "Tomato",           "hi": "टमाटर"},
+    "cotton":     {"en": "Cotton",           "hi": "कपास"},
+    "rice":       {"en": "Rice",             "hi": "धान"},
+    "corn":       {"en": "Corn / Maize",     "hi": "मक्का"},
+    "pepper":     {"en": "Bell Pepper",      "hi": "शिमला मिर्च"},
+    "apple":      {"en": "Apple",            "hi": "सेब"},
+    "grape":      {"en": "Grape",            "hi": "अंगूर"},
+    "peach":      {"en": "Peach",            "hi": "आड़ू"},
+    "strawberry": {"en": "Strawberry",       "hi": "स्ट्रॉबेरी"}
+  },
+  "stages": {
+    "early":      {"en": "Sowing / Seedling (0-30 days)", "hi": "बुवाई / अंकुरण (0-30 दिन)"},
+    "vegetative": {"en": "Vegetative Growth (30-60 days)", "hi": "वानस्पतिक बढ़वार (30-60 दिन)"},
+    "flowering":  {"en": "Flowering / Heading (60-90 days)", "hi": "फूल / बाली आना (60-90 दिन)"},
+    "maturity":   {"en": "Grain / Fruit Filling (90+ days)", "hi": "दाना / फल भराव (90+ दिन)"}
+  },
+  "healthy": {
+    "name": {"en": "Healthy Leaf", "hi": "स्वस्थ पत्ती"},
+    "category": {"en": "Healthy Crop (No Disease)", "hi": "स्वस्थ फसल (कोई रोग नहीं)"},
+    "en": {
+      "cause": "No pathogen signs or nutritional deficiency detected on this leaf.",
+      "action": "Maintain balanced irrigation and nutrient management. Inspect weekly, particularly after cloudy, humid, or rainy intervals.",
+      "instructions": [
+        "Continue routine weekly scouting of lower and upper leaves for early spots or yellowing.",
+        "Irrigate early in the morning so foliage dries quickly before evening.",
+        "Keep field bunds weed-free to prevent alternate pest and pathogen hosts."
+      ],
+      "fertilizer": "Follow soil-test based balanced NPK schedule (Urea + DAP + MOP/Potash) according to crop growth stage, and supplement Zinc Sulphate or Boron only if soil is deficient."
+    },
+    "hi": {
+      "cause": "इस पत्ती पर किसी रोग या पोषक तत्व की कमी के लक्षण नहीं दिखे।",
+      "action": "संतुलित सिंचाई और खाद प्रबंधन बनाए रखें। हर हफ्ते फसल का निरीक्षण करते रहें, खासकर कोहरे, नमी या बारिश के बाद।",
+      "instructions": [
+        "हर सप्ताह फसल की ऊपरी और निचली पत्तियों का नियमित निरीक्षण करें।",
+        "सिंचाई सुबह के समय करें ताकि दिन में पत्तियां सूखी रहें और फफूंद न पनपे।",
+        "खेत और मेड़ों को खरपतवार से मुक्त रखें ताकि कीट और रोग शरण न ले सकें।"
+      ],
+      "fertilizer": "मिट्टी जांच के अनुसार फसल की अवस्था मुताबिक संतुलित NPK (यूरिया + DAP + पोटाश/MOP) का उपयोग करें, और कमी होने पर ही जिंक सल्फेट या सूक्ष्म पोषक तत्व दें।"
+    }
+  },
+  "generic": {
+    "name": {"en": "Needs Expert Check", "hi": "विशेषज्ञ जांच आवश्यक"},
+    "category": {"en": "Unclassified Foliar Symptom", "hi": "अवर्गीकृत पत्ती लक्षण"},
+    "en": {
+      "cause": "A foliar lesion or discoloration was detected, but requires field confirmation.",
+      "action": "Isolate affected specimens, avoid overhead sprinkling, and bring a fresh leaf sample to your nearest Krishi Vigyan Kendra (KVK).",
+      "instructions": [
+        "Pluck 2-3 affected leaves in a clean paper bag and avoid crushing them.",
+        "Stop overhead sprinkler irrigation and avoid excess nitrogen application until confirmed.",
+        "Consult your nearest KVK or call Kisan Call Center (1800-180-1551) for targeted treatment."
+      ],
+      "fertilizer": "Pause heavy Urea top-dressing; apply balanced Potash (MOP) and foliar NPK 0:52:34 or micronutrients only after KVK confirmation."
+    },
+    "hi": {
+      "cause": "पत्ती पर धब्बे या रंग में बदलाव दिखा है, जिसकी पुष्टि विशेषज्ञ द्वारा की जानी चाहिए।",
+      "action": "संक्रमित पत्तियों को अलग करें, ऊपर से पानी न डालें और ताज़ा पत्ती का नमूना नज़दीकी कृषि विज्ञान केंद्र (KVK) में दिखाएं।",
+      "instructions": [
+        "प्रभावित 2-3 ताज़ा पत्तियां साफ कागज़ में रखकर नज़दीकी KVK केंद्र में दिखाएं।",
+        "पुष्टि होने तक ऊपर से फव्वारा सिंचाई और अतिरिक्त यूरिया डालना बंद रखें।",
+        "सही पहचान के लिए किसान कॉल सेंटर (1800-180-1551) पर संपर्क करें।"
+      ],
+      "fertilizer": "रोग की पुष्टि होने तक अधिक यूरिया न डालें; पौधे की मजबूती के लिए संतुलित पोटाश (MOP) व सड़े गोबर की खाद का उपयोग करें।"
+    }
+  },
+  "diseases": {
+    "late_blight": {
+      "name": {"en": "Late Blight", "hi": "पछेती झुलसा"},
+      "category": {"en": "Oomycete (Water Mold) Disease", "hi": "उमाईसीट (फफूंद समान जल-फफूंद रोग)"},
+      "en": {
+        "cause": "Oomycete pathogen (Phytophthora infestans) that proliferates rapidly in cool (10-22°C), wet, foggy conditions.",
+        "action": "Destroy severely blighted foliage immediately. Avoid overhead sprinkler irrigation. Apply ICAR-recommended systemic fungicide (e.g. Metalaxyl + Mancozeb or Cymoxanil) preventively during persistent morning dew.",
+        "instructions": [
+          "Immediately pluck and burn or deep-bury severely blighted leaves and haulms away from the field.",
+          "Stop irrigation temporarily during foggy/rainy spells; avoid evening or overhead watering.",
+          "Apply protective spray of Mancozeb 75 WP or systemic Metalaxyl + Mancozeb / Cymoxanil + Mancozeb on calm mornings per KVK dose.",
+          "Use disease-free certified seed tubers and ensure proper earthing-up in potato."
+        ],
+        "fertilizer": "STOP Urea / excess Nitrogen top-dressing immediately (excess N makes foliage soft and worsens blight). Apply Muriate of Potash (MOP 0-0-60) or foliar NPK 0:52:34 / 0:0:50 along with Zinc & Boron to thicken cell walls and improve plant resistance."
+      },
+      "hi": {
+        "cause": "उमाईसीट रोगाणु (फाइटोफ्थोरा इन्फेस्टन्स) जो ठंडे (10-22°C), अत्यधिक नम और कोहरे वाले मौसम में तेज़ी से फैलता है।",
+        "action": "संक्रमित पत्तियों को तुरंत जलाएं या मिट्टी में दबाएं। ऊपर से फव्वारा सिंचाई न करें। कोहरे के मौसम में अनुशंसित फफूंदनाशी (जैसे मेटालेक्सिल + मैंकोजेब) का छिड़काव KVK की सलाह से करें।",
+        "instructions": [
+          "गंभीर रूप से झुलसी पत्तियों व पौधों को तुरंत उखाड़कर खेत से दूर जला दें या गहरा दबा दें।",
+          "कोहरे और नमी वाले दिनों में सिंचाई रोक दें और ऊपर से पानी बिल्कुल न डालें।",
+          "सुबह शांत मौसम में KVK द्वारा अनुशंसित मैंकोजेब 75 WP या मेटालेक्सिल + मैंकोजेब / साइमोक्सानिल का छिड़काव करें।",
+          "अगली बुवाई में स्वस्थ प्रमाणित बीज का उपयोग करें और आलू में मिट्टी चढ़ाव सही रखें।"
+        ],
+        "fertilizer": "रोग के समय यूरिया (नाइट्रोजन) देना तुरंत बंद करें क्योंकि अधिक नाइट्रोजन से पत्तियां कोमल होकर जल्दी सड़ती हैं। कोशिका भित्ति मजबूत करने के लिए पोटाश (MOP 0-0-60) या पत्तियों पर NPK 0:52:34 / 0:0:50 तथा जिंक व बोरॉन का संतुलित उपयोग करें।"
+      }
+    },
+    "early_blight": {
+      "name": {"en": "Early Blight", "hi": "अगेती झुलसा"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Fungal pathogen (Alternaria solani) producing characteristic concentric target-board rings on older foliage during warm, humid spells.",
+        "action": "Prune infected lower foliage to reduce soil inoculum splash. Maintain balanced potassium and nitrogen. Apply copper oxychloride or chlorothalonil as advised by KVK.",
+        "instructions": [
+          "Remove infected lower leaves near the soil surface and destroy them outside the field.",
+          "Apply straw/plastic mulching and stake tomato plants to prevent soil splash onto foliage.",
+          "Spray Mancozeb, Copper Oxychloride, or Chlorothalonil in clear morning weather as advised by KVK.",
+          "Follow a 2-3 year crop rotation with non-solanaceous crops."
+        ],
+        "fertilizer": "Early blight flares up in Nitrogen-starved or Potassium-deficient weak plants, so maintain balanced NPK rather than skipping nutrition completely: apply Muriate of Potash (MOP) + balanced NPK (19:19:19 or 0:52:34) + Calcium Nitrate and well-decomposed compost/FYM."
+      },
+      "hi": {
+        "cause": "अल्टरनेरिया सोलानी फफूंद, जो पुरानी पत्तियों पर संकेंद्रित छल्लों (टारगेट बोर्ड) जैसे भूरे धब्बे बनाती है; गर्म और नम मौसम में बढ़ती है।",
+        "action": "नीचे की संक्रमित पत्तियां तोड़कर हटा दें। संतुलित पोटाश व यूरिया दें। KVK की सलाह से कॉपर ऑक्सीक्लोराइड या मैंकोजेब का छिड़काव करें।",
+        "instructions": [
+          "मिट्टी से सटी नीचे की संक्रमित पत्तियों को तोड़कर खेत से बाहर नष्ट करें।",
+          "पौधों के नीचे पलवार (मल्चिंग) करें और टमाटर में सहारा (स्टेकिंग) लगाएं ताकि मिट्टी के छींटे न पड़ें।",
+          "साफ मौसम में KVK की सलाह अनुसार मैंकोजेब या कॉपर ऑक्सीक्लोराइड का छिड़काव करें।",
+          "अगले मौसम में 2-3 साल का फसल चक्र अपनाएं।"
+        ],
+        "fertilizer": "कमज़ोर और पोटाश/नाइट्रोजन की कमी वाली फसल में अगेती झुलसा अधिक लगता है। संतुलित पोटाश (MOP) और NPK (19:19:19 या 0:52:34) के साथ कैल्शियम नाइट्रेट व सड़ी गोबर खाद दें; बिना संतुलन के केवल यूरिया न बढ़ाएं।"
+      }
+    },
+    "yellow_rust": {
+      "name": {"en": "Yellow Rust (Stripe Rust)", "hi": "पीला रतुआ (स्ट्राइप रस्ट)"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Fungal pathogen (Puccinia striiformis) forming bright yellow powdery pustules in straight stripes along leaf veins; favoured by cool temperatures (8-18°C) and persistent fog.",
+        "action": "Scout fields regularly in December-February. Stop excessive nitrogen fertilization. If yellow stripes appear, spray Propiconazole 25 EC (1 ml/L) or Tebuconazole as advised by ICAR-IIWBR.",
+        "instructions": [
+          "Inspect shaded areas under trees and field borders every 2-3 days during Dec-Feb.",
+          "Avoid walking through wet dew-covered yellow patches to prevent spreading spores on clothes/tools.",
+          "Spray Propiconazole 25 EC or Tebuconazole 250 EC cleanly across the focal hotspot and surrounding buffer per ICAR-IIWBR/KVK guidance.",
+          "Sow rust-resistant wheat varieties (e.g., DBW-187, HD-3226) in the next Rabi season."
+        ],
+        "fertilizer": "STOP Urea top-dressing immediately when Yellow Rust is noticed, as excess Nitrogen creates lush succulent leaves that accelerate rust spread. Apply Potash (MOP) at sowing/basal stage and spray NPK 0:52:34 or 0:0:50 + Zinc Sulphate if crop vigor support is needed."
+      },
+      "hi": {
+        "cause": "पक्कीनिया स्ट्राइफॉर्मिस फफूंद, जो पत्तियों की नसों के समानांतर पीली पाउडर जैसी धारियां बनाती है; ठंडे (8-18°C) और कोहरे वाले मौसम में तेज़ी से फैलती है।",
+        "action": "दिसंबर-फरवरी में रोज़ खेत की जांच करें। ज़्यादा यूरिया न डालें। लक्षण दिखने पर प्रोपिकोनाज़ोल 25 EC (1 मिली/लीटर) या टेबुकोनाज़ोल का छिड़काव KVK की सलाह से करें।",
+        "instructions": [
+          "दिसंबर से फरवरी तक मेड़ों और पेड़ की छाया वाले हिस्सों में हर 2-3 दिन में जांच करें।",
+          "ओस या गीले खेत में पीले रतुए वाले हिस्से से चलकर दूसरे खेत में न जाएं (इससे बीजाणु फैलते हैं)।",
+          "लक्षण दिखते ही ICAR-IIWBR / KVK की सलाह से प्रोपिकोनाज़ोल 25 EC या टेबुकोनाज़ोल का छिड़काव करें।",
+          "अगली बुवाई में पीला रतुआ रोधी किस्में (जैसे DBW-187, HD-3226) लगाएं।"
+        ],
+        "fertilizer": "पीला रतुआ दिखने पर यूरिया (नाइट्रोजन) का छिड़काव या टॉप-ड्रेसिंग तुरंत बंद करें, क्योंकि अधिक यूरिया से पत्तियां नरम होकर रोग को तेज़ी से बढ़ाती हैं। रोग प्रतिरोधक क्षमता के लिए पोटाश (MOP), NPK 0:52:34 / 0:0:50 और जिंक सल्फेट का संतुलित उपयोग करें।"
+      }
+    },
+    "brown_rust": {
+      "name": {"en": "Brown Rust (Leaf Rust)", "hi": "भूरा रतुआ"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Fungal pathogen (Puccinia triticina) producing scattered round orange-brown pustules across the leaf blade in mild temperatures (15-25°C).",
+        "action": "Inspect upper leaves during boot and flowering stages. Avoid late sowing. Apply triazole fungicide (e.g. Propiconazole) upon threshold crossing.",
+        "instructions": [
+          "Check upper flag leaves regularly during booting and heading stages.",
+          "Remove volunteer wheat plants and grassy weeds before sowing.",
+          "Apply Propiconazole or Tebuconazole / Mancozeb as recommended by KVK if pustules spread on upper leaves."
+        ],
+        "fertilizer": "Avoid late or excessive Urea top-dressing. Ensure balanced Potassium (MOP) and Phosphorus (DAP/SSP) plus foliar NPK 0:0:50 during grain-filling to protect yield and strengthen tissue."
+      },
+      "hi": {
+        "cause": "पक्कीनिया ट्रिटिसिना फफूंद, जिससे पत्तियों पर बिखरे हुए गोल नारंगी-भूरे रंग के दाने बनते हैं; 15-25°C तापमान में बढ़ता है।",
+        "action": "बाली निकलने के समय पत्तियों की जांच करें। समय पर बुवाई करें। आवश्यकता पड़ने पर प्रोपिकोनाज़ोल का छिड़काव कृषि विशेषज्ञ की सलाह से करें।",
+        "instructions": [
+          "गभोट और बाली निकलने की अवस्था में ऊपर की झंडा पत्तियों की नियमित जांच करें।",
+          "बुवाई से पहले खेत के आसपास के स्वयं-उगे गेहूं और घास के खरपतवार हटाएं।",
+          "रोग बढ़ने पर KVK की सलाह अनुसार प्रोपिकोनाज़ोल या मैंकोजेब का छिड़काव करें।"
+        ],
+        "fertilizer": "देर से और अतिरिक्त यूरिया बिल्कुल न डालें। दाना भराव और रोग सहनशीलता के लिए संतुलित पोटाश (MOP), फास्फोरस (DAP) और आवश्यकतानुसार NPK 0:0:50 का पर्ण छिड़काव करें।"
+      }
+    },
+    "white_rust": {
+      "name": {"en": "White Rust / Blister", "hi": "सफेद रतुआ (व्हाइट रस्ट)"},
+      "category": {"en": "Oomycete (Fungal-like) Disease", "hi": "उमाईसीट (फफूंद समान) रोग"},
+      "en": {
+        "cause": "Albugo candida producing white-to-cream pustules on lower leaf surfaces and causing floral staghead malformation.",
+        "action": "Use certified resistant seeds. Spray Mancozeb or Metalaxyl upon initial spot appearance. Destroy wild mustard weed hosts.",
+        "instructions": [
+          "Inspect the underside of lower mustard leaves during cool humid mornings.",
+          "Uproot and destroy malformed floral stagheads and wild mustard weeds before spores mature.",
+          "Spray Metalaxyl + Mancozeb or Mancozeb 75 WP per ICAR-DRMR/KVK guidance at early symptom onset."
+        ],
+        "fertilizer": "Avoid excess Nitrogen/Urea. Apply Sulphur (20-40 kg/ha or Bentonite Sulphur at sowing) + Boron and balanced Potash (MOP), which boosts mustard oil content and disease resilience."
+      },
+      "hi": {
+        "cause": "एल्बुगो कैंडिडा फफूंद, जिससे पत्तियों की निचली सतह पर सफेद-क्रीम रंग के फफोले बनते हैं और फूलों में विकृति आती है।",
+        "action": "प्रमाणित बीज लगाएं। प्रारंभिक लक्षण दिखने पर मैंकोजेब या रिडोमिल का छिड़काव KVK की सलाह से करें। जंगली खरपतवार नष्ट करें।",
+        "instructions": [
+          "ठंडी व नम सुबह में सरसों की निचली पत्तियों के नीचे सफेद फफोलों की जांच करें।",
+          "विकृत फूलों (स्टैगहेड) और जंगली सरसों खरपतवार को उखाड़कर नष्ट करें।",
+          "शुरुआती लक्षण दिखते ही ICAR-DRMR / KVK की सलाह से मेटालेक्सिल + मैंकोजेब या मैंकोजेब का छिड़काव करें।"
+        ],
+        "fertilizer": "सरसों में अतिरिक्त यूरिया न डालें। सल्फर (गंधक), बोरॉन और संतुलित पोटाश (MOP) का प्रयोग करें, जिससे तेल की मात्रा भी बढ़ती है और रोग प्रतिरोधक क्षमता भी सुधरती है।"
+      }
+    },
+    "common_rust": {
+      "name": {"en": "Common Rust", "hi": "सामान्य रतुआ"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Fungal disease (Puccinia sorghi) causing reddish-brown oval pustules on both upper and lower leaf surfaces.",
+        "action": "Utilize resistant hybrid varieties. Ensure proper row spacing for sunlight penetration. Consult KVK if pustules appear before tassel emergence.",
+        "instructions": [
+          "Monitor both sides of leaves before tasseling for cinnamon-brown pustules.",
+          "Maintain proper plant spacing and weed control to improve air circulation.",
+          "If severe infection appears early before silking, consult KVK for Mancozeb or Azoxystrobin spray."
+        ],
+        "fertilizer": "Avoid excessive late Urea top-dressing; apply balanced Potash (MOP) and Zinc Sulphate (21%/33%) to maintain stalk strength and leaf immunity."
+      },
+      "hi": {
+        "cause": "पक्कीनिया सोरघाई फफूंद, पत्तियों के दोनों तरफ लाल-भूरे उभरे दाने बनाती है।",
+        "action": "रोगरोधी संकर किस्में लगाएं। पौधों के बीच उचित दूरी रखें ताकि धूप और हवा मिल सके।",
+        "instructions": [
+          "मक्का में नर मंझरी (टेसल) आने से पहले पत्तियों के दोनों ओर भूरे दानों की जांच करें।",
+          "पौधों के बीच उचित दूरी रखें और खरपतवार हटाकर हवा का संचार बढ़ाएं।",
+          "प्रकोप बढ़ने पर KVK की सलाह से अनुशंसित फफूंदनाशी का छिड़काव करें।"
+        ],
+        "fertilizer": "अतिरिक्त यूरिया देर से न डालें। मक्का में तने और पत्तियों की मजबूती के लिए संतुलित पोटाश (MOP) और जिंक सल्फेट का प्रयोग करें।"
+      }
+    },
+    "cedar_apple_rust": {
+      "name": {"en": "Cedar Apple Rust", "hi": "सीडर एप्पल रस्ट (सेब रतुआ)"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Gymnosporangium juniperi-virginianae causing bright orange-yellow spots on upper apple leaves.",
+        "action": "Remove nearby wild juniper/cedar galls if feasible, prune infected shoots, and apply protective triazole/mancozeb sprays from pink-bud stage.",
+        "instructions": [
+          "Inspect orchard borders for alternate host cedar/juniper galls and remove them in winter.",
+          "Prune crowded inner canopy branches for faster morning leaf drying.",
+          "Apply KVK-recommended protective fungicide during spring petal-fall."
+        ],
+        "fertilizer": "Use balanced NPK with adequate Potash (MOP), Calcium, and Boron during fruit set; avoid excessive spring Nitrogen that produces vulnerable soft shoots."
+      },
+      "hi": {
+        "cause": "जिमनोस्पोरैंजियम फफूंद, सेब की पत्तियों की ऊपरी सतह पर चमकीले नारंगी-पीले धब्बे बनाती है।",
+        "action": "बगीचे के पास जंगली जूनिपर/सीडर की गांठें हटाएं, संक्रमित टहनियां काटें और विशेषज्ञ सलाह से फफूंदनाशी का छिड़काव करें।",
+        "instructions": [
+          "सर्दियों में बगीचे के आसपास के वैकल्पिक परपोषी (जूनिपर) की गांठों को हटाएं।",
+          "पेड़ों की कटाई-छंटाई करें ताकि पत्तियां धूप व हवा से जल्दी सूखें।",
+          "बसंत में कली और पंखुड़ी अवस्था में KVK की सलाह अनुसार छिड़काव करें।"
+        ],
+        "fertilizer": "बसंत में अधिक नाइट्रोजन (यूरिया) न दें। संतुलित NPK के साथ पोटाश (MOP), कैल्शियम और बोरॉन का उपयोग करें।"
+      }
+    },
+    "northern_leaf_blight": {
+      "name": {"en": "Northern Leaf Blight", "hi": "उत्तरी पत्ती झुलसा"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Exserohilum turcicum causing large cigar-shaped grayish-green to tan lesions.",
+        "action": "Deep plow crop residues after harvest. Rotate with non-host crops. Apply Mancozeb or Azoxystrobin if lesions expand near ears.",
+        "instructions": [
+          "Collect and bury infected maize stalks/residues after harvest via deep plowing.",
+          "Rotate maize with pulses or oilseeds instead of continuous maize cropping.",
+          "Spray Mancozeb or Azoxystrobin if lesions reach ear-leaf level before grain fill."
+        ],
+        "fertilizer": "Avoid excess Urea; apply balanced Potash (MOP) and Zinc Sulphate alongside basal DAP to reduce blight severity and lodging."
+      },
+      "hi": {
+        "cause": "फफूंद जनित रोग, पत्तियों पर बड़े सिगार के आकार के धूसर-हरे धब्बे बनते हैं।",
+        "action": "कटाई के बाद खेत की गहरी जुताई करें। फसल चक्र अपनाएं और रोग बढ़ने पर अनुशंसित फफूंदनाशी डालें।",
+        "instructions": [
+          "कटाई के बाद रोगग्रस्त अवशेषों को गहरी जुताई करके मिट्टी में दबा दें।",
+          "लगातार मक्का न बोकर दलहन या तिलहन के साथ फसल चक्र अपनाएं।",
+          "भुट्टे के पास की पत्तियों में धब्बे फैलने पर KVK सलाह से मैंकोजेब या एज़ॉक्सीस्ट्रोबिन का छिड़काव करें।"
+        ],
+        "fertilizer": "अधिक यूरिया से बचें; बेसल DAP के साथ संतुलित पोटाश (MOP) और जिंक सल्फेट देने से पत्तियों में रोग सहनशीलता बढ़ती है।"
+      }
+    },
+    "cercospora_leaf_spot": {
+      "name": {"en": "Gray Leaf Spot (Cercospora)", "hi": "ग्रे लीफ स्पॉट (धूसर पत्ती धब्बा)"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Cercospora zeae-maydis forming narrow rectangular gray-to-tan lesions bounded by leaf veins.",
+        "action": "Practice crop rotation and residue management; apply recommended foliar fungicide if lesions spread above the ear leaf.",
+        "instructions": [
+          "Incorporate or compost old crop stubble to lower overwintering spores.",
+          "Improve airflow with recommended row spacing.",
+          "Consult KVK for strobilurin/triazole spray if disease progresses rapidly during silking."
+        ],
+        "fertilizer": "Maintain optimal Potassium (MOP) and Magnesium levels and avoid unbalanced high-Nitrogen fertilization."
+      },
+      "hi": {
+        "cause": "सर्कोस्पोरा फफूंद, पत्तियों की नसों के बीच आयताकार धूसर-भूरे धब्बे बनाती है।",
+        "action": "फसल चक्र अपनाएं, फसल अवशेष नष्ट करें और आवश्यकता पड़ने पर KVK सलाह से कवकनाशी डालें।",
+        "instructions": [
+          "पुरानी फसल के डंठलों को नष्ट करें या गहरी जुताई करें।",
+          "फसल में हवा और धूप के लिए उचित कतार दूरी बनाए रखें।",
+          "रेशम (सिल्किंग) अवस्था में रोग बढ़ने पर KVK से अनुशंसित दवा छिड़कें।"
+        ],
+        "fertilizer": "अधिक नाइट्रोजन से बचें और संतुलित पोटाश (MOP) व मैग्नीशियम का उपयोग करें।"
+      }
+    },
+    "apple_scab": {
+      "name": {"en": "Apple Scab", "hi": "सेब का स्कैब"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Venturia inaequalis forming olive-green to black velvety spots on leaves and fruit during wet springs.",
+        "action": "Rake and compost fallen leaves. Prune canopies to speed drying. Follow regional horticulture university protective spray calendars.",
+        "instructions": [
+          "Collect and destroy fallen scabbed leaves in autumn to break the spore cycle.",
+          "Prune dense branches so leaves dry rapidly after rain.",
+          "Follow state horticulture university protective spray schedule."
+        ],
+        "fertilizer": "Apply 5% Urea spray on fallen leaves in late autumn (to speed leaf decomposition, NOT on growing shoots during outbreak) and maintain balanced Potash + Calcium nutrition."
+      },
+      "hi": {
+        "cause": "वेंटुरिया इनेक्वेलिस फफूंद, पत्तियों और फलों पर जैतूनी-काले मखमली धब्बे; गीले वसंत में फैलता है।",
+        "action": "गिरी पत्तियां जलाएं, छंटाई से धूप आने दें और विश्वविद्यालय के स्प्रे कैलेंडर अनुसार छिड़काव करें।",
+        "instructions": [
+          "पतझड़ में गिरी हुई रोगी पत्तियों को इकट्ठा करके नष्ट करें।",
+          "पेड़ों की छंटाई करें ताकि बारिश के बाद पत्तियां जल्दी सूखें।",
+          "बागवानी विश्वविद्यालय के कैलेंडर के अनुसार सुरक्षात्मक छिड़काव करें।"
+        ],
+        "fertilizer": "बढ़वार के समय अतिरिक्त नाइट्रोजन न दें; फल और पत्तियों की मजबूती हेतु संतुलित पोटाश (MOP) और कैल्शियम खाद का प्रयोग करें।"
+      }
+    },
+    "black_rot": {
+      "name": {"en": "Black Rot", "hi": "ब्लैक रॉट"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Fungal pathogen causing circular brown leaf lesions with dark margins and fruit mummification.",
+        "action": "Remove mummified berries/cankered twigs. Apply captan or myclobutanil at bud break through bloom as recommended.",
+        "instructions": [
+          "Prune out dead wood, cankers, and mummified fruits from the orchard/vineyard.",
+          "Train vines/canopies for good sunlight and air movement.",
+          "Apply KVK-recommended protective fungicide from bud-break through early fruit set."
+        ],
+        "fertilizer": "Avoid excessive Nitrogen which encourages dense, shaded, humid canopies; use balanced Potash (MOP), Phosphorus, and Boron."
+      },
+      "hi": {
+        "cause": "फफूंद रोग, पत्तियों पर गोल भूरे धब्बे और फल सड़कर सूख जाते हैं।",
+        "action": "सड़े फल और टहनियां काटें, हवा का संचार बढ़ाएं और अनुशंसित कवकनाशी का प्रयोग करें।",
+        "instructions": [
+          "सूखी टहनियां, कैंकर और ममीकृत सड़े फलों को काटकर नष्ट करें।",
+          "पौधों में धूप और हवा के लिए उचित कटाई-छंटाई करें।",
+          "कली फूटने से फल बनने तक KVK की सलाह अनुसार सुरक्षित फफूंदनाशी का छिड़काव करें।"
+        ],
+        "fertilizer": "अत्यधिक नाइट्रोजन से बचें ताकि घनी छाया न बने; संतुलित पोटाश (MOP), फास्फोरस और बोरॉन का उपयोग करें।"
+      }
+    },
+    "esca": {
+      "name": {"en": "Grape Esca (Black Measles)", "hi": "अंगूर एस्का (ब्लैक मीज़ल्स)"},
+      "category": {"en": "Fungal Trunk/Leaf Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Fungal trunk-rot complex causing tiger-stripe chlorotic and necrotic bands between leaf veins.",
+        "action": "Prune out diseased woody spurs during dry weather, seal large pruning cuts, and remove dead vines.",
+        "instructions": [
+          "Mark affected vines and prune out symptomatic dead wood during dry winter weather.",
+          "Disinfect pruning shears between vines and apply protective wound sealant on large cuts.",
+          "Ensure balanced irrigation to avoid water stress."
+        ],
+        "fertilizer": "Avoid heavy Nitrogen surges; supplement organic compost, Potash (MOP), and foliar micronutrients (Magnesium & Zinc) to reduce leaf stress."
+      },
+      "hi": {
+        "cause": "तना सड़न फफूंद समूह, जो पत्तियों की नसों के बीच बाघ जैसी पीली-भूरी धारियां बनाता है।",
+        "action": "सूखे मौसम में रोगी लकड़ी की छंटाई करें, कटे सिरों पर पेस्ट लगाएं और सूखी बेलें हटाएं।",
+        "instructions": [
+          "रोगग्रस्त बेलों को चिन्हित करके सूखे मौसम में मृत टहनियों की छंटाई करें।",
+          "कटाई के औजारों को साफ करें और बड़े कट पर सुरक्षात्मक लेप लगाएं।",
+          "जल भराव या अत्यधिक सूखे से बचने हेतु संतुलित सिंचाई करें।"
+        ],
+        "fertilizer": "अधिक यूरिया न डालें; जैविक खाद, पोटाश (MOP) और मैग्नीशियम व जिंक का संतुलित उपयोग करें।"
+      }
+    },
+    "leaf_blight": {
+      "name": {"en": "Grape Leaf Blight (Isariopsis)", "hi": "अंगूर पत्ती झुलसा"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Pseudocercospora vitis causing irregular dark brown to reddish-brown angular leaf spots that coalesce into blight.",
+        "action": "Remove fallen infected leaves, open the canopy via pruning, and apply copper or mancozeb sprays as advised.",
+        "instructions": [
+          "Collect fallen leaves after pruning to lower fungal carryover.",
+          "Prune excess shoots to prevent prolonged canopy wetness.",
+          "Spray Mancozeb or Copper Oxychloride in calm weather per KVK recommendation."
+        ],
+        "fertilizer": "Maintain balanced Potassium (MOP) and foliar NPK 0:0:50 during maturation; avoid excess Nitrogen late in the season."
+      },
+      "hi": {
+        "cause": "फफूंद जनित रोग, जो पत्तियों पर अनियमित गहरे भूरे धब्बे बनाकर पत्ती को झुलसा देता है।",
+        "action": "गिरी हुई संक्रमित पत्तियां हटाएं, छंटाई से हवा बढ़ाएं और KVK सलाह से कॉपर या मैंकोजेब छिड़कें।",
+        "instructions": [
+          "छंटाई के बाद नीचे गिरी पत्तियों को एकत्र कर नष्ट करें।",
+          "अनावश्यक टहनियों की छंटाई कर हवा व धूप बढ़ाएं।",
+          "KVK की सलाह से मैंकोजेब या कॉपर ऑक्सीक्लोराइड का छिड़काव करें।"
+        ],
+        "fertilizer": "पक्वता अवस्था में अतिरिक्त नाइट्रोजन न दें; संतुलित पोटाश (MOP) व NPK 0:0:50 का प्रयोग करें।"
+      }
+    },
+    "leaf_scorch": {
+      "name": {"en": "Strawberry Leaf Scorch", "hi": "स्ट्रॉबेरी पत्ती झुलसन (लीफ स्कॉर्च)"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Diplocarpon earlianum producing irregular purplish-red spots that merge and dry leaf margins like scorching.",
+        "action": "Use drip irrigation, remove scorched old foliage, and apply KVK-recommended protective fungicide.",
+        "instructions": [
+          "Remove and discard severely scorched older leaves without damaging crowns.",
+          "Switch to morning drip irrigation instead of overhead watering.",
+          "Plant certified clean runners with good spacing and mulch beds."
+        ],
+        "fertilizer": "Avoid excessive Urea which creates soft foliage; apply balanced NPK with adequate Potash (MOP) and Calcium Nitrate."
+      },
+      "hi": {
+        "cause": "डिप्लोकार्पोन फफूंद, जो पत्तियों पर बैंगनी-लाल धब्बे बनाती है जो मिलकर किनारों को जले हुए जैसा सुखा देते हैं।",
+        "action": "ड्रिप सिंचाई अपनाएं, पुरानी झुलसी पत्तियां हटाएं और KVK की सलाह से सुरक्षात्मक फफूंदनाशी डालें।",
+        "instructions": [
+          "पुरानी झुलसी पत्तियों को सावधानी से तोड़कर खेत से हटा दें।",
+          "ऊपर से पानी देने के बजाय सुबह ड्रिप सिंचाई करें।",
+          "साफ प्रमाणित पौधे लगाएं और क्यारियों में मल्चिंग करें।"
+        ],
+        "fertilizer": "अधिक यूरिया से बचें; पोटाश (MOP) और कैल्शियम नाइट्रेट युक्त संतुलित खाद दें।"
+      }
+    },
+    "blast": {
+      "name": {"en": "Rice Blast", "hi": "धान का ब्लास्ट (झोंका रोग)"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Magnaporthe oryzae producing diamond or spindle-shaped lesions with gray centers and brown margins; driven by high humidity and excess nitrogen.",
+        "action": "Avoid excessive split urea applications. Maintain water layer in paddy. Spray Tricyclazole 75 WP (0.6 g/L) immediately upon finding leaf blast lesions.",
+        "instructions": [
+          "Do not drain paddy fields completely during active leaf blast; maintain shallow standing water.",
+          "Remove grassy bund weeds that harbor blast spores.",
+          "Spray Tricyclazole 75 WP or Isoprothiolane immediately on early spindle lesions per ICAR-NRRI/KVK guidelines.",
+          "Treat seed with Carbendazim/Tricyclazole before nursery sowing in future seasons."
+        ],
+        "fertilizer": "STOP Urea (Nitrogen) top-dressing immediately—excess Nitrogen is the #1 trigger of Rice Blast. Apply Muriate of Potash (MOP) in split doses plus Silicon/Zinc Sulphate (25 kg/ha basal or 0.5% foliar) to harden leaf epidermis against fungal penetration."
+      },
+      "hi": {
+        "cause": "मैग्नापोर्थे ओराइजी फफूंद, पत्तियों पर आंख या तकली के आकार के धब्बे; अत्यधिक यूरिया और अधिक नमी में फैलता है।",
+        "action": "अधिक यूरिया न डालें। खेत में जलस्तर बनाए रखें। लक्षण दिखते ही ट्राइसाइक्लाज़ोल 75 WP (0.6 ग्राम/लीटर) का तुरंत छिड़काव करें।",
+        "instructions": [
+          "सक्रिय रोग के समय खेत को पूरी तरह सूखने न दें; हल्का पानी बनाए रखें।",
+          "खेत की मेड़ों से घास वाले खरपतवार हटाएं।",
+          "शुरुआती आंख जैसे धब्बे दिखते ही ICAR-NRRI / KVK की सलाह अनुसार ट्राइसाइक्लाज़ोल 75 WP का तुरंत छिड़काव करें।",
+          "अगली बुवाई से पहले नर्सरी के बीज का बीजोपचार अवश्य करें।"
+        ],
+        "fertilizer": "धान में यूरिया (नाइट्रोजन) डालना तुरंत बंद करें क्योंकि अधिक यूरिया ब्लास्ट रोग को सबसे तेज़ बढ़ाता है। पत्तियों को सख्त व रोगरोधी बनाने के लिए पोटाश (MOP) तथा जिंक सल्फेट का संतुलित प्रयोग करें।"
+      }
+    },
+    "brown_spot": {
+      "name": {"en": "Rice Brown Spot", "hi": "धान का भूरा धब्बा रोग"},
+      "category": {"en": "Fungal Disease (Nutrient-Stress Linked)", "hi": "फफूंद जनित रोग (पोषक तत्व कमी से जुड़ा)"},
+      "en": {
+        "cause": "Bipolaris oryzae causing circular to oval dark brown spots; associated with potassium deficiency and sandy soils.",
+        "action": "Apply balanced muriate of potash (MOP) and micronutrients (Zinc). Treat seed with carbendazim prior to nursery sowing.",
+        "instructions": [
+          "Correct soil moisture stress and avoid prolonged drought cracks in paddy fields.",
+          "Spray Mancozeb or Propiconazole / Carbendazim if spots spread toward the flag leaf per KVK advice.",
+          "Use hot-water or fungicide-treated healthy seed for the next nursery."
+        ],
+        "fertilizer": "Brown Spot directly signals soil nutrient deficiency: apply Muriate of Potash (MOP), Zinc Sulphate (21% or 33% at 20-25 kg/ha or foliar 0.5% ZnSO4 + 0.25% lime), and balanced NPK + organic manure (FYM) rather than Urea alone."
+      },
+      "hi": {
+        "cause": "बाइपोलेरिस ओराइजी फफूंद, भूरे अंडाकार धब्बे; पोटाश और जिंक की कमी वाली मिट्टी में अधिक फैलता है।",
+        "action": "संतुलित पोटाश और जिंक खाद दें। बुवाई से पहले बीजोपचार अवश्य करें।",
+        "instructions": [
+          "खेत में नमी की कमी (सूखा) न होने दें और संतुलित जल प्रबंधन रखें।",
+          "झंडा पत्ती की ओर धब्बे बढ़ने पर KVK की सलाह अनुसार मैंकोजेब या प्रोपिकोनाज़ोल का छिड़काव करें।",
+          "अगली फसल में नर्सरी बोने से पहले बीजोपचार जरूर करें।"
+        ],
+        "fertilizer": "यह रोग मुख्य रूप से पोषक तत्वों की कमी से बढ़ता है: केवल यूरिया देने के बजाय पोटाश (MOP), जिंक सल्फेट (ZnSO4) और संतुलित NPK + सड़ी गोबर की खाद का तुरंत उपयोग करें।"
+      }
+    },
+    "bacterial_blight": {
+      "name": {"en": "Bacterial Blight", "hi": "जीवाणु झुलसा"},
+      "category": {"en": "Bacterial Disease", "hi": "जीवाणु जनित रोग"},
+      "en": {
+        "cause": "Xanthomonas pathogen producing angular, water-soaked lesions delimited by leaf veins; spreads via driving rain and sprinkler splashing.",
+        "action": "Avoid field operations when canopy is wet. Do not flood fields from infected plots. Spray Streptocycline (1 g/10 L) mixed with Copper Oxychloride (25 g/10 L).",
+        "instructions": [
+          "Avoid entering or hoeing the field while leaves are wet with dew or rain.",
+          "Drain excess stagnant water and prevent water runoff from infected plots into healthy fields.",
+          "Spray Copper Oxychloride + Streptocycline as advised by ICAR-CICR / KVK.",
+          "Destroy crop stubbles after harvest and use acid-delinted/treated certified seed."
+        ],
+        "fertilizer": "STOP heavy Urea top-dressing immediately. Apply Potash (MOP) and Zinc + Magnesium foliar spray (or NPK 0:0:50) to harden leaf tissues and reduce bacterial ooze susceptibility."
+      },
+      "hi": {
+        "cause": "जैंथोमोनास जीवाणु, नसों से घिरे कोणीय पानी जैसे धब्बे; तेज़ बारिश और छींटों से फैलता है।",
+        "action": "गीले खेत में काम न करें। स्ट्रेप्टोसाइक्लिन (1 ग्राम/10 लीटर) के साथ कॉपर ऑक्सीक्लोराइड मिलाकर छिड़काव करें।",
+        "instructions": [
+          "ओस या बारिश से पत्तियां गीली होने पर खेत में निराई-गुड़ाई न करें।",
+          "संक्रमित खेत का पानी दूसरे स्वस्थ खेत में न जाने दें।",
+          "ICAR-CICR / KVK की सलाह अनुसार कॉपर ऑक्सीक्लोराइड + स्ट्रेप्टोसाइक्लिन का छिड़काव करें।",
+          "कटाई के बाद अवशेष नष्ट करें और अगली बुवाई में उपचारित बीज उपयोग करें।"
+        ],
+        "fertilizer": "अतिरिक्त यूरिया (नाइट्रोजन) देना तुरंत बंद करें। पत्तियों की मजबूती के लिए पोटाश (MOP), NPK 0:0:50 और जिंक/मैग्नीशियम का संतुलित उपयोग करें।"
+      }
+    },
+    "bacterial_spot": {
+      "name": {"en": "Bacterial Spot", "hi": "जीवाणु धब्बा"},
+      "category": {"en": "Bacterial Disease", "hi": "जीवाणु जनित रोग"},
+      "en": {
+        "cause": "Xanthomonas campestris causing small, dark circular spots on leaves and fruit surrounded by a yellow halo.",
+        "action": "Rotate away from solanaceous crops for 2 seasons. Use hot-water treated or certified seed. Apply fixed copper sprays combined with mancozeb.",
+        "instructions": [
+          "Remove heavily spotted lower leaves when plants are dry.",
+          "Avoid overhead sprinkler irrigation; water at the root zone in the morning.",
+          "Apply Copper Oxychloride + Mancozeb (or KVK-recommended bactericide) on calm mornings.",
+          "Rotate tomato/pepper away from solanaceous crops for 2 seasons."
+        ],
+        "fertilizer": "Avoid excess Urea/Nitrogen. Apply balanced Potash (MOP), Calcium Nitrate, and Boron to strengthen leaf cuticles and fruit skin against bacterial entry."
+      },
+      "hi": {
+        "cause": "जीवाणु जनित रोग, पत्तियों पर छोटे काले धब्बे जिनके चारों ओर पीला छल्ला होता है।",
+        "action": "फसल चक्र अपनाएं, उपचारित बीज लगाएं और कॉपर युक्त दवा का छिड़काव करें।",
+        "instructions": [
+          "पौधे सूखे होने पर नीचे की अधिक धब्बेदार पत्तियां तोड़कर हटा दें।",
+          "ऊपर से फव्वारा सिंचाई न करें; केवल सुबह जड़ों में पानी दें।",
+          "KVK की सलाह अनुसार कॉपर ऑक्सीक्लोराइड + मैंकोजेब का छिड़काव करें।",
+          "टमाटर/मिर्च के लिए 2 मौसम का फसल चक्र अपनाएं।"
+        ],
+        "fertilizer": "अधिक यूरिया डालने से बचें। पत्तियों और फलों की त्वचा मजबूत करने के लिए पोटाश (MOP), कैल्शियम नाइट्रेट और बोरॉन का संतुलित उपयोग करें।"
+      }
+    },
+    "powdery_mildew": {
+      "name": {"en": "Powdery Mildew", "hi": "चूर्णिल आसिता (सफेद चूर्ण रोग)"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Erysiphe / Leveillula producing white talcum-like powdery fungal patches on upper leaf surfaces during dry days with high night humidity.",
+        "action": "Ensure wide spacing and good air circulation. Spray wettable sulfur 80 WP (2-3 g/L) or Dinocap as recommended by KVK.",
+        "instructions": [
+          "Remove heavily coated lower leaves and avoid overcrowding to maximize sunlight.",
+          "Spray Wettable Sulphur 80 WP (not during scorching >35°C afternoon heat) or Dinocap per KVK guidance.",
+          "Avoid moisture stress at flowering/pod-filling."
+        ],
+        "fertilizer": "Avoid excessive Nitrogen/Urea which causes dense, shaded canopies. Apply Sulphur (as Wettable Sulphur or Bentonite Sulphur) + balanced Potash (MOP) to suppress mildew and support pod/fruit quality."
+      },
+      "hi": {
+        "cause": "फफूंद रोग, पत्तियों की ऊपरी सतह पर सफेद चूर्ण (टेलकम पाउडर) जैसी परत; गर्म दिन और ठंडी रातों में बढ़ता है।",
+        "action": "पौधों में पर्याप्त दूरी रखें। घुलनशील गंधक (वेटेबल सल्फर) 2-3 ग्राम प्रति लीटर पानी में घोलकर छिड़कें।",
+        "instructions": [
+          "अत्यधिक सफेद परत वाली निचली पत्तियां हटा दें और खेत में हवा-धूप आने दें।",
+          "KVK की सलाह से सुबह/शाम घुलनशील गंधक (वेटेबल सल्फर 80 WP) या डाइनोकैप का छिड़काव करें (तेज़ दोपहर धूप में न करें)।",
+          "फूल और फली बनते समय हल्की व नियमित नमी बनाए रखें।"
+        ],
+        "fertilizer": "अधिक यूरिया न डालें (घनी बढ़वार से रोग बढ़ता है)। सल्फर (गंधक) और संतुलित पोटाश (MOP) का प्रयोग करें, जो रोग नियंत्रण और फसल गुणवत्ता दोनों में मदद करता है।"
+      }
+    },
+    "leaf_mold": {
+      "name": {"en": "Leaf Mold", "hi": "पत्ती फफूंद"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Passalora fulva flourishing in poorly ventilated polyhouses or dense canopies with relative humidity exceeding 85%.",
+        "action": "Increase ventilation, prune sucker branches to lower internal canopy humidity. Water only at soil level.",
+        "instructions": [
+          "Open polyhouse vents or prune side suckers to reduce canopy humidity below 80%.",
+          "Irrigate early morning at soil level only.",
+          "Spray Chlorothalonil or Copper fungicide as advised by KVK."
+        ],
+        "fertilizer": "Reduce Nitrogen top-dressing; apply balanced Potash (NPK 0:0:50) and Calcium to toughen leaf tissues."
+      },
+      "hi": {
+        "cause": "पासालोरा फुलवा फफूंद, पॉलीहाउस या घनी फसल में 85% से अधिक नमी होने पर पत्तियों पर जैतूनी फफूंद बनाती है।",
+        "action": "खेत में हवा का संचार बढ़ाएं, नीचे की फालतू शाखाएं काटें और केवल जड़ों में पानी दें।",
+        "instructions": [
+          "पॉलीहाउस या घनी फसल में हवा का संचार बढ़ाएं और अनावश्यक कल्ले काटें।",
+          "केवल सुबह के समय जड़ों के पास सिंचाई करें।",
+          "रोग बढ़ने पर KVK की सलाह से अनुशंसित फफूंदनाशी का छिड़काव करें।"
+        ],
+        "fertilizer": "नाइट्रोजन कम करें; पत्तियों की मजबूती के लिए पोटाश (NPK 0:0:50) और कैल्शियम का उपयोग करें।"
+      }
+    },
+    "septoria_leaf_spot": {
+      "name": {"en": "Septoria Leaf Spot", "hi": "सेप्टोरिया पत्ती धब्बा"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Septoria lycopersici causing numerous small circular spots with light gray centers and dark brown margins on lower leaves.",
+        "action": "Stake plants and mulch soil to stop splash from soil. Remove lower diseased leaves promptly.",
+        "instructions": [
+          "Prune and destroy spotted lower leaves immediately.",
+          "Mulch soil around base and stake plants off the ground.",
+          "Spray Mancozeb or Chlorothalonil when wet weather persists per KVK advice."
+        ],
+        "fertilizer": "Avoid excess Urea; maintain balanced Potash (MOP) + Phosphorus (NPK 0:52:34) and compost to sustain healthy upper foliage."
+      },
+      "hi": {
+        "cause": "सेप्टोरिया फफूंद, नीचे की पत्तियों पर छोटे गोल धब्बे जिनका केंद्र धूसर और किनारे गहरे भूरे होते हैं।",
+        "action": "पौधों को सहारा दें, मल्चिंग करें ताकि मिट्टी की छींटे न लगें और नीचे की पत्तियां हटा दें।",
+        "instructions": [
+          "नीचे की धब्बेदार पत्तियां तुरंत तोड़कर नष्ट करें।",
+          "पौधों को सहारा (स्टेकिंग) दें और मिट्टी पर पलवार (मल्चिंग) करें।",
+          "नमी बनी रहने पर KVK सलाह अनुसार मैंकोजेब का छिड़काव करें।"
+        ],
+        "fertilizer": "अधिक यूरिया न डालें; ऊपरी स्वस्थ पत्तियों के पोषण के लिए संतुलित पोटाश (MOP) व NPK 0:52:34 दें।"
+      }
+    },
+    "leaf_curl": {
+      "name": {"en": "Leaf Curl Virus", "hi": "पत्ती मोड़क विषाणु रोग (लीफ कर्ल)"},
+      "category": {"en": "Viral Disease (Whitefly-Transmitted)", "hi": "विषाणु (वायरस) जनित रोग (सफेद मक्खी द्वारा)"},
+      "en": {
+        "cause": "Begomovirus transmitted primarily by the whitefly vector (Bemisia tabaci); leaves curl upward, thicken, and crinkle.",
+        "action": "Install yellow sticky traps (15-20/acre) to monitor whiteflies. Remove and bury stunted plants early. Spray Neem oil (5 ml/L) or systemic insecticide (Imidacloprid/Diafenthiuron) as advised by KVK.",
+        "instructions": [
+          "Immediately uproot and bury early-infected stunted plants so whiteflies don't spread the virus to healthy plants.",
+          "Install 15-20 Yellow Sticky Traps per acre to trap adult whiteflies.",
+          "Spray Neem Oil (1500 ppm) or KVK-recommended whitefly control (Imidacloprid / Thiamethoxam / Diafenthiuron) on undersides of leaves.",
+          "Raise seedlings under 40-mesh insect-proof net in future plantings."
+        ],
+        "fertilizer": "Viruses have no chemical cure—boost plant vigor and recovery using balanced foliar NPK 19:19:19 + Zinc Sulphate + Boron + Humic/Seaweed extract, and adequate Potash (MOP); avoid excess Nitrogen which attracts sap-sucking whiteflies."
+      },
+      "hi": {
+        "cause": "सफेद मक्खी (बेमिसिया तबासी) द्वारा फैलाया जाने वाला विषाणु; पत्तियां ऊपर की ओर मुड़कर सिकुड़ और खुरदरी हो जाती हैं।",
+        "action": "खेत में पीले चिपचिपे कार्ड लगाएं (15-20 प्रति एकड़)। रोगग्रस्त पौधे शुरू में ही उखाड़कर नष्ट करें। सफेद मक्खी नियंत्रण हेतु नीम तेल या अनुशंसित कीटनाशी का प्रयोग करें।",
+        "instructions": [
+          "शुरुआत में ही अधिक सिकुड़े हुए रोगी पौधों को उखाड़कर जमीन में दबा दें ताकि सफेद मक्खी से वायरस न फैले।",
+          "खेत में 15-20 पीले चिपचिपे ट्रैप (Yellow Sticky Traps) प्रति एकड़ लगाएं।",
+          "पत्तियों की निचली सतह पर नीम तेल या KVK की सलाह अनुसार सफेद मक्खी नाशी दवा का छिड़काव करें।",
+          "अगली नर्सरी 40-मेश कीट-रोधी जाली के अंदर तैयार करें।"
+        ],
+        "fertilizer": "वायरस की कोई सीधी दवा नहीं होती—पौधों की रोग प्रतिरोधक शक्ति बढ़ाने के लिए NPK 19:19:19, जिंक सल्फेट, बोरॉन और पोटाश (MOP) का संतुलित उपयोग करें; अधिक यूरिया न डालें क्योंकि कोमल पत्तियां सफेद मक्खी को आकर्षित करती हैं।"
+      }
+    },
+    "mosaic_virus": {
+      "name": {"en": "Mosaic Virus", "hi": "मोज़ेक विषाणु रोग"},
+      "category": {"en": "Viral Disease", "hi": "विषाणु (वायरस) जनित रोग"},
+      "en": {
+        "cause": "Viral infection causing mottled light/dark green patches, leaf deformation, and blistering; transmitted mechanically and via aphids.",
+        "action": "Wash hands and tools with soap after handling plants. Control aphid vectors. Discard infected plants immediately.",
+        "instructions": [
+          "Uproot and destroy infected plants immediately before touching healthy plants.",
+          "Wash hands and pruning tools thoroughly with soap/milk solution between rows.",
+          "Control aphids/vectors using yellow sticky traps and Neem oil or KVK-advised systemic spray."
+        ],
+        "fertilizer": "Avoid excess Nitrogen (attracts aphids). Support healthy plants with balanced Potash (MOP), Zinc, Boron, and foliar NPK 19:19:19."
+      },
+      "hi": {
+        "cause": "विषाणु रोग, पत्तियों पर हल्के और गहरे हरे रंग के चितकबरे धब्बे और विकृति; माहू (एफिड) और औजारों से फैलता है।",
+        "action": "हाथ और औजार साबुन से धोएं। माहू की रोकथाम करें और रोगी पौधों को तुरंत नष्ट करें।",
+        "instructions": [
+          "संक्रमित पौधों को तुरंत उखाड़कर नष्ट करें और स्वस्थ पौधों को छूने से पहले हाथ साबुन से धोएं।",
+          "रस चूसक कीट (माहू) रोकने के लिए पीले चिपचिपे कार्ड व नीम तेल का प्रयोग करें।",
+          "तंबाकू/गुटखा खाकर फसल को न छुएं।"
+        ],
+        "fertilizer": "अधिक यूरिया न डालें (इससे माहू बढ़ते हैं)। स्वस्थ पौधों को सहारा देने हेतु संतुलित पोटाश (MOP), जिंक, बोरॉन और NPK 19:19:19 दें।"
+      }
+    },
+    "target_spot": {
+      "name": {"en": "Target Spot", "hi": "टारगेट स्पॉट"},
+      "category": {"en": "Fungal Disease", "hi": "फफूंद जनित रोग"},
+      "en": {
+        "cause": "Corynespora cassiicola causing dark brown lesions with distinct concentric target rings on leaves and fruit.",
+        "action": "Improve row aeration, avoid prolonged leaf wetness, and spray Azoxystrobin or Chlorothalonil as recommended.",
+        "instructions": [
+          "Remove lower infected leaves and prune dense side shoots for airflow.",
+          "Water at soil level early in the morning.",
+          "Apply Azoxystrobin or Chlorothalonil per KVK guidance."
+        ],
+        "fertilizer": "Maintain balanced Potassium (MOP) and Calcium nutrition; avoid excess Urea top-dressing."
+      },
+      "hi": {
+        "cause": "कोरीनेस्पोरा फफूंद, पत्तियों पर भूरे गोलाकार लक्ष्य (टारगेट) जैसे छल्ले बनाती है।",
+        "action": "पौधों में धूप और हवा आने दें, पत्तियां रात में गीली न रहने दें और अनुशंसित कवकनाशी का प्रयोग करें।",
+        "instructions": [
+          "नीचे की संक्रमित पत्तियां हटाएं और घनी शाखाओं की छंटाई करें।",
+          "सिंचाई सुबह जड़ों में करें ताकि रात में पत्तियां गीली न रहें।",
+          "KVK की सलाह से एज़ॉक्सीस्ट्रोबिन या क्लोरोथैलोनिल का छिड़काव करें।"
+        ],
+        "fertilizer": "अतिरिक्त यूरिया न दें; संतुलित पोटाश (MOP) और कैल्शियम खाद का प्रयोग करें।"
+      }
+    },
+    "spider_mites": {
+      "name": {"en": "Two-Spotted Spider Mite", "hi": "लाल मकड़ी (माइट)"},
+      "category": {"en": "Pest / Mite Infestation", "hi": "कीट / मकड़ी प्रकोप"},
+      "en": {
+        "cause": "Tetranychus urticae feeding on sap under leaves, producing fine stippling, bronzing, and delicate silk webbing.",
+        "action": "Hose underside of foliage with water. Spray wettable sulfur or acaricide (Propargite/Fenpyroximate) under KVK guidance.",
+        "instructions": [
+          "Inspect the underside of stippled leaves with a lens for tiny moving mites and fine webs.",
+          "Wash leaf undersides with clean water spray or neem oil in early stages; reduce dust near field roads.",
+          "Spray Wettable Sulphur or KVK-recommended miticide (Propargite / Spiromesifen / Fenpyroximate) targeting leaf undersides."
+        ],
+        "fertilizer": "Avoid drought stress and excess Urea (which increases mite reproduction). Apply Sulphur + Potassium (MOP) and micronutrients to restore leaf chlorophyll."
+      },
+      "hi": {
+        "cause": "पत्तियों की निचली सतह पर रस चूसने वाली सूक्ष्म मकड़ियां, पत्तियों पर पीलापन और बारीक जाले बनाती हैं।",
+        "action": "पत्तियों के नीचे पानी का फव्वारा मारें। गंभीर प्रकोप में घुलनशील गंधक या मकड़ीनाशी दवा का प्रयोग करें।",
+        "instructions": [
+          "पीली पड़ती पत्तियों की निचली सतह पर सूक्ष्म लाल मकड़ी और बारीक जालों की जांच करें।",
+          "शुरुआती प्रकोप में पत्तियों के नीचे साफ पानी या नीम तेल का छिड़काव करें।",
+          "अधिक प्रकोप में KVK की सलाह से घुलनशील गंधक या मकड़ीनाशी (माइटिसाइड) पत्तियों के नीचे छिड़कें।"
+        ],
+        "fertilizer": "फसल को सूखे से बचाएं और अधिक यूरिया न डालें (इससे मकड़ी तेज़ी से बढ़ती है)। सल्फर (गंधक), पोटाश (MOP) और सूक्ष्म पोषक तत्व दें।"
+      }
+    }
+  },
+  "risk": {
+    "Low": {
+      "en": "Low Risk: Prevailing and forecast weather parameters are unfavourable for active fungal sporulation or bacterial multiplication. Continue routine weekly crop inspections.",
+      "hi": "कम खतरा: आगामी मौसम परिस्थितियां फफूंद या जीवाणु के फैलाव के अनुकूल नहीं हैं। सामान्य रूप से हर हफ्ते खेत का निरीक्षण करते रहें।"
+    },
+    "Medium": {
+      "en": "Medium Risk: Temperature and relative humidity are trending into the favourable epidemiological range. Inspect field every 2-3 days, inspect lower leaves, and keep your KVK contact handy.",
+      "hi": "मध्यम खतरा: तापमान और हवा में नमी बीमारी के प्रसार के अनुकूल स्तर की ओर बढ़ रही है। हर 2-3 दिन में फसल की निचली पत्तियों की जांच करें और KVK की सलाह के लिए तैयार रहें।"
+    },
+    "High": {
+      "en": "High Risk: Alert! Atmospheric conditions (temperature, sustained high humidity, and surface moisture) strongly favour rapid disease outbreak over the next 3-7 days. Inspect fields daily, avoid nitrogen top-dressing or excessive flood irrigation, and apply preventive protective sprays as per ICAR advisory.",
+      "hi": "ज़्यादा खतरा: चेतावनी! तापमान, लगातार उच्च आर्द्रता और नमी अगले 3-7 दिनों में रोग के तेज़ी से उभरने के बहुत अनुकूल हैं। रोज़ खेत देखें, अतिरिक्त यूरिया या अधिक पानी न दें, और ICAR सलाह के अनुसार तुरंत बचावकारी छिड़काव करें।"
+    }
+  },
+  "risk_disease": {
+    "wheat":   {"en": "Yellow Rust (Stripe Rust) / Brown Rust", "hi": "पीला रतुआ (स्ट्राइप रस्ट) / भूरा रतुआ"},
+    "mustard": {"en": "Alternaria Blight / White Rust", "hi": "अल्टरनेरिया झुलसा / सफेद रतुआ"},
+    "potato":  {"en": "Late Blight (Phytophthora infestans)", "hi": "पछेती झुलसा (लेट ब्लाइट)"},
+    "tomato":  {"en": "Early Blight / Late Blight / Bacterial Spot", "hi": "अगेती / पछेती झुलसा और जीवाणु धब्बा"},
+    "cotton":  {"en": "Bacterial Blight / Cercospora Leaf Spot", "hi": "जीवाणु झुलसा / पत्ती धब्बा"},
+    "rice":    {"en": "Rice Blast / Brown Spot", "hi": "धान का ब्लास्ट / भूरा धब्बा"}
+  },
+  "reasons": {
+    "temp_ok":  {"en": "Temperature is optimal for pathogen spore germination (ICAR guideline)", "hi": "तापमान रोगाणु के बीजाणु अंकुरण के सर्वथा अनुकूल है (ICAR मानक)"},
+    "humid":    {"en": "Sustained high relative humidity (>75%) facilitates fungal infection", "hi": "लगातार उच्च आर्द्रता (>75%) फफूंद संक्रमण को बढ़ावा देती है"},
+    "wet_days": {"en": "Multiple consecutive foggy/humid days maintain persistent canopy wetness", "hi": "लगातार कई दिन कोहरा/नमी रहने से पत्तियों की सतह गीली बनी हुई है"},
+    "rain":     {"en": "Recent rainfall creates microclimate for bacterial and fungal splash dispersal", "hi": "हाल की वर्षा से पत्तियों पर नमी बनी है और छींटों से रोग फैलता है"},
+    "stage":    {"en": "Crop is in its most vulnerable developmental stage (tillering/flowering/heading)", "hi": "फसल अपनी सबसे संवेदनशील अवस्था (कल्ले निकलना / फूल / बाली आना) में है"}
+  },
+  "ask": {
+    "default": {
+      "en": "I am KisanDrishti AI Assistant. I can help you with leaf disease diagnosis, step-by-step control instructions, fertilizer advice, and 7-day weather disease risks. Try asking: 'Which fertilizer should I use?', 'What should I do about the disease?', or 'What is the weather report?'",
+      "hi": "मैं किसान दृष्टि AI सहायक हूं। मैं पत्ती रोग पहचान, समाधान के निर्देश, खाद/उर्वरक सलाह और 7 दिन के मौसम खतरे में आपकी मदद कर सकता हूं। पूछिए: 'कौन सा खाद डालें?', 'इस बीमारी में क्या करें?', या 'आज का मौसम कैसा रहेगा?'"
+    },
+    "no_disease": {
+      "en": "Please upload or capture a leaf photo in the 'Leaf Photo' tab first, then ask me specific questions about its symptoms, instructions, and fertilizer.",
+      "hi": "कृपया पहले 'पत्ती जांच' टैब में एक साफ़ फोटो अपलोड करें, फिर मैं आपको उस रोग के सटीक लक्षण, निर्देश और खाद की जानकारी दूंगा।"
+    },
+    "no_risk": {
+      "en": "Please run the 'Weather Risk' check first with your crop and nearest town, then ask me about the weather report and risk assessment.",
+      "hi": "कृपया पहले 'मौसम खतरा' टैब में अपनी फसल और नज़दीकी शहर चुनकर जांच करें, फिर मैं आपको मौसम रिपोर्ट और बचाव के उपाय बताऊंगा।"
+    },
+    "spray": {
+      "en": "Spray Guidelines (ICAR / DPPQS): Spray only on calm, clear mornings when wind is low (<10 km/h) and rain is not forecast for 24 hours. Never spray in intense midday sun. Wear protective gloves and a face mask. Follow the exact dose recommended on the CIBRC product label and consult your local KVK.",
+      "hi": "छिड़काव दिशानिर्देश (ICAR / DPPQS): छिड़काव केवल सुबह के समय, शांत मौसम में करें जब हवा धीमी हो (<10 किमी/घंटा) और 24 घंटे बारिश की संभावना न हो। दोपहर की तेज़ धूप में छिड़काव न करें। मास्क और दस्ताने पहनें। दवा के लेबल पर लिखी सही मात्रा डालें और KVK से परामर्श लें।"
+    },
+    "irrigation": {
+      "en": "Irrigation Advice: When disease risk is Medium or High, avoid excessive flood irrigation or late-evening overhead sprinkling. Water in the early morning so foliage dries quickly in daylight, preventing humid microclimates that invite blight.",
+      "hi": "सिंचाई सलाह: जब रोग का खतरा मध्यम या अधिक हो, तो शाम को ऊपर से पानी न दें। सिंचाई सुबह के समय करें ताकि दिन में पत्तियां जल्दी सूख जाएं और फफूंद के लिए नमी न बने।"
+    },
+    "fertilizer": {
+      "en": "Nutrient Advice: During disease outbreaks, avoid excess nitrogenous fertilizers (Urea) as it causes lush, soft vegetative growth that is easily penetrated by rusts and blights. Ensure balanced Potash (MOP), Phosphorus, and micronutrients (Zinc/Sulphur) to enhance plant cell wall resistance.",
+      "hi": "खाद प्रबंधन: बीमारी के समय अधिक यूरिया (नाइट्रोजन) न डालें, इससे पत्तियां कोमल हो जाती हैं और रोग जल्दी पकड़ता है। पौधों की रोग प्रतिरोधक क्षमता बढ़ाने के लिए पोटाश (MOP), फास्फोरस और सूक्ष्म पोषक तत्व (जिंक/सल्फर) संतुलित मात्रा में दें।"
+    },
+    "kvk_help": {
+      "en": "Krishi Vigyan Kendra & Kisan Call Center: You can call the National Kisan Call Center free at Toll-Free 1800-180-1551 (6 AM to 10 PM daily) to speak directly with an agricultural scientist in your local language.",
+      "hi": "किसान हेल्पलाइन: आप किसी भी कृषि समस्या के लिए राष्ट्रीय किसान कॉल सेंटर के टोल-फ्री नंबर 1800-180-1551 पर सुबह 6 से रात 10 बजे तक मुफ्त कॉल करके सीधे कृषि वैज्ञानिक से अपनी भाषा में बात कर सकते हैं।"
+    },
+    "hello": {
+      "en": "Namaste! I am KisanDrishti AI. Check your crop's leaf photo or examine the 7-day weather report and risk for your district.",
+      "hi": "नमस्ते! मैं किसान दृष्टि AI हूं। अपनी फसल की पत्ती की फोटो जांचें या अपने ज़िले की 7 दिन की मौसम रिपोर्ट व रोग खतरा देखें।"
+    }
+  },
+  "locations_note": {"en": "Choose the nearest town in Rajasthan", "hi": "राजस्थान का सबसे नज़दीकी शहर चुनें"}
+}
